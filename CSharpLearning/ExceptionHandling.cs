@@ -12,7 +12,7 @@ namespace CSharpLearning
     }
     class ExceptionHandling
     {
-        static void Main()
+        static int Main()
         {
 
             int age = 17;
@@ -33,7 +33,10 @@ namespace CSharpLearning
 
                 Console.WriteLine(ex.Message);
             }
-            
+
+            finally
+            {                
+            } 
 
             //int i = 10;
 
