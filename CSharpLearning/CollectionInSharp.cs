@@ -1,11 +1,31 @@
 ﻿
 using System;
 using System.Collections;
+using System.Collections.Generic;
 
 namespace CSharpLearning
 {
     class CollectionInSharp
     {
+
+        //static bool IsNumberFound(int number)
+        //{
+        //    if (number > 10)
+        //        return true;
+        //    return false;
+        //}
+
+        //Predicate<int> IsNumberFound = number => number > 10;
+
+        //static Predicate<bool> IsNumberFound(int number)
+        //{
+        //    return number > 10;
+        //}
+
+        static Predicate<int> IsNumberFound = delegate (int number)
+         {
+             return number > 10;
+         };
         static void Main()
         {
             //1,2,3
@@ -81,10 +101,10 @@ namespace CSharpLearning
             //Key must be of same data type.
 
             sortedList.Add(1111, "One");
-            sortedList.Add(1,1);
-            sortedList.Add(11,"One");
-            sortedList.Add(111,null);           
-            sortedList.Add(11111,"");
+            sortedList.Add(1, 1);
+            sortedList.Add(11, "One");
+            sortedList.Add(111, null);
+            sortedList.Add(11111, "");
 
             //Console.WriteLine(sortedList[1111]);
             //Console.WriteLine("-------------------");
@@ -106,7 +126,7 @@ namespace CSharpLearning
 
             //C - HashTable
             Hashtable hasTables = new Hashtable();
-            hasTables.Add(1, "One");            
+            hasTables.Add(1, "One");
             hasTables.Add("One", 1);
             hasTables.Add("Two", 2);
             hasTables.Add(2, "Two");
@@ -148,6 +168,58 @@ namespace CSharpLearning
             //{
             //    Console.WriteLine(item);
             //}
+
+
+            //2-Generic Collection Types:
+            //A-List<T>
+
+            var listOfNumbers = new List<int>();
+            listOfNumbers.Add(1);
+            listOfNumbers.Add(11);
+            listOfNumbers.Add(111);
+            listOfNumbers.Add(1111);
+
+            //foreach (var item in listOfNumbers)
+            //{
+            //    Console.WriteLine(item);
+            //}
+
+            //Console.WriteLine(listOfNumbers.Find(IsNumberFound));
+
+            //B-SortedList<T>
+            SortedList<int, string> sortedListValues = new SortedList<int, string>();
+            sortedListValues.Add(5, "Five");
+            sortedListValues.Add(1, "One");
+            sortedListValues.Add(6, "Six");
+            sortedListValues.Add(3, "Three");
+
+            //foreach (KeyValuePair<int,string> keyValue in sortedListValues)
+            //{
+            //    Console.WriteLine("Key is:"+keyValue.Key +" Value is:"+keyValue.Value);
+            //}
+
+            //foreach (var key in sortedListValues.Keys)
+            //{
+            //    Console.WriteLine("Key is:" + key+ " Value is:" + sortedListValues[key]);
+            //}
+
+            //foreach (var value in sortedListValues.Values)
+            //{
+            //    Console.WriteLine("Value is:" + value);
+            //}
+
+            //C-HashSet<T>
+
+            HashSet<int> hashList = new HashSet<int>();
+            hashList.Add(1);
+            hashList.Add(1);
+            hashList.Add(11);
+            hashList.Add(11);
+            hashList.Add(111);
+            foreach (var item in hashList)
+            {
+                Console.WriteLine(item);
+            }
         }
     }
 }
