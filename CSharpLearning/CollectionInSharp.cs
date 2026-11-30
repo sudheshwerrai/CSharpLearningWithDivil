@@ -216,10 +216,13 @@ namespace CSharpLearning
             hashList.Add(11);
             hashList.Add(11);
             hashList.Add(111);
-            foreach (var item in hashList)
-            {
-                Console.WriteLine(item);
-            }
+            //foreach (var item in hashList)
+            //{
+            //    Console.WriteLine(item);
+            //}
+
+            //D-Stack<T> - LIFO
+            //E-Queue<T> - FIFO
         }
     }
 }
