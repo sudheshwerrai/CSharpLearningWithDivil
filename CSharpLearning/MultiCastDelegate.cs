@@ -21,8 +21,7 @@ namespace CSharpLearning
             var obj = new DelegateInCSharp();
             Predicate<int> objForDel = obj.IsEven;
             bool result = objForDel.Invoke(19);
-            Console.WriteLine(result?"This number is even":"This number is not even");
-            Predicate<>
+            Console.WriteLine(result?"This number is even":"This number is not even");            
 
         }
     }
