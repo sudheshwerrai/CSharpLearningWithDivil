@@ -1,0 +1,2 @@
+Hello From Divil by Console App
+Append text from file method
