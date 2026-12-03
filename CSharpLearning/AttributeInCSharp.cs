@@ -2,7 +2,6 @@
 using System.Linq;
 using System.Reflection;
 
-
 namespace CustomerAttributes
 {
     [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class | AttributeTargets.Property)]
@@ -35,9 +34,9 @@ namespace CustomerAttributes
     }
 
     internal class MyClass
-    {
+    {                
         static void Main()
-        {
+        {            
             var types = from t in Assembly.GetExecutingAssembly().GetTypes()
                         where t.GetCustomAttributes<SampleAttribute>().Count() > 0
                         select t;
@@ -48,6 +47,11 @@ namespace CustomerAttributes
                 foreach (var a in t.GetProperties())
                 {
                     Console.WriteLine(a);
+                }
+
+                foreach (var b in t.GetMethods())
+                {
+                    Console.WriteLine(b);
                 }
             }
 
@@ -62,44 +66,44 @@ namespace CustomerAttributes
 //using System;
 //using System.Collections.Generic;
 
-namespace AttributesInCSharp
-{
-    //Attributed:-Attributes provide additional
-    //information about the code that can be used
-    //at runtime or during compilation. We can
-    //apply the attribute on such as classes, methods, properties,
-    //assemblies,etc.
+//namespace AttributesInCSharp
+//{
+//    //Attributed:-Attributes provide additional
+//    //information about the code that can be used
+//    //at runtime or during compilation. We can
+//    //apply the attribute on such as classes, methods, properties,
+//    //assemblies,etc.
 
-    //Pre-Define Attritube in C#
-    //1. [Obsolete]
-    //2. [Serializable]
-    //3. [NonSerialized]
-    //4. [AttributeUsage]
-    //5. [DllImport],etc.
+//    //Pre-Define Attritube in C#
+//    //1. [Obsolete]
+//    //2. [Serializable]
+//    //3. [NonSerialized]
+//    //4. [AttributeUsage]
+//    //5. [DllImport],etc.
 
-    class Calculation
-    {
-        [Obsolete("Use AddNumbers int the place of AddTwoNumber", false)]
-        public static int AddTwoNumber(int firstNumber, int secondNumber)
-        {
-            return firstNumber + secondNumber;
-        }
-        public static int AddNumbers(List<int> numbers)
-        {
-            int sum = 0;
-            foreach (int number in numbers)
-            {
-                sum += number;
-            }
-            return sum;
-        }
-    }
-    class AttributeDemo
-    {
-        static void Main()
-        {
-            Console.WriteLine(Calculation.AddTwoNumber(20, 10));
-            //Console.WriteLine(Calculation.AddNumbers(new List<int>() { 1, 2, 3, 4 })); 
-        }
-    }
-}
+//    class Calculation
+//    {
+//        [Obsolete("Use AddNumbers int the place of AddTwoNumber")]
+//        public static int AddTwoNumber(int firstNumber, int secondNumber)
+//        {
+//            return firstNumber + secondNumber;
+//        }
+//        public static int AddNumbers(List<int> numbers)
+//        {
+//            int sum = 0;
+//            foreach (int number in numbers)
+//            {
+//                sum += number;
+//            }
+//            return sum;
+//        }
+//    }
+//    class AttributeDemo
+//    {
+//        static void Main()
+//        {
+//            Console.WriteLine(Calculation.AddTwoNumber(20, 10));
+//            Console.WriteLine(Calculation.AddNumbers(new List<int>() { 1, 2, 3, 4 })); 
+//        }
+//    }
+//}
